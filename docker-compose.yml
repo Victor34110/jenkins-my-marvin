@@ -1,0 +1,11 @@
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    env_file:
+      - .env
+    environment:
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false
+    ports:
+    - "8080:8080"
+    restart: always
